@@ -1,5 +1,7 @@
 # E-Commerce Talabat
 
+**Live demo:** https://ziadhanii.github.io/E-Commerce-Talabat/
+
 Frontend application for the E-Commerce Talabat platform, built with Angular 19 and Bootstrap 5.
 
 ## Technologies Used
