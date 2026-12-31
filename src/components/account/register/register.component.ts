@@ -1,23 +1,24 @@
-import { Component, OnInit } from '@angular/core';
+import { ChangeDetectionStrategy, Component, OnInit, inject, signal } from '@angular/core';
 import { AsyncValidatorFn, FormBuilder, FormGroup, FormsModule, ReactiveFormsModule, Validators } from '@angular/forms';
 import { Router } from '@angular/router';
 import { of, timer } from 'rxjs';
 import { map, switchMap } from 'rxjs/operators';
 import { AccountService } from '../../../core/services/Account.service';
-import { CommonModule } from '@angular/common';
-import { BrowserModule } from '@angular/platform-browser';
 
 @Component({
   selector: 'app-register',
+  changeDetection: ChangeDetectionStrategy.OnPush,
   templateUrl: './register.component.html',
   styleUrls: ['./register.component.scss'],
-  imports: [CommonModule, ReactiveFormsModule, BrowserModule, FormsModule]
+  imports: [ReactiveFormsModule, FormsModule]
 })
 export class RegisterComponent implements OnInit {
   registerForm!: FormGroup;
-  errors!: string[];
+  readonly errors = signal<string[]>([]);
 
-  constructor(private fb: FormBuilder, private accountService: AccountService, private router: Router) { }
+  private readonly fb = inject(FormBuilder);
+  private readonly accountService = inject(AccountService);
+  private readonly router = inject(Router);
 
   ngOnInit(): void {
     this.createRegisterForm();
@@ -40,7 +41,7 @@ export class RegisterComponent implements OnInit {
       this.router.navigateByUrl('/shop');
     }, error => {
       console.log(error);
-      this.errors = error.errors;
+      this.errors.set(error.errors);
     })
   }
 

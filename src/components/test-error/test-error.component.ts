@@ -1,10 +1,11 @@
-import { Component } from '@angular/core';
+import { inject, Component } from '@angular/core';
 import { BuggyService } from '../../core/services/buggy.service';
 import { CommonModule } from '@angular/common';
 import { ToastrService } from 'ngx-toastr';
 
 @Component({
   selector: 'app-test-error',
+  changeDetection: ChangeDetectionStrategy.OnPush,
   imports: [CommonModule],
   templateUrl: './test-error.component.html',
   styleUrl: './test-error.component.scss'
@@ -12,7 +13,8 @@ import { ToastrService } from 'ngx-toastr';
 export class TestErrorComponent {
   validationErrors: string[] = [];
 
-  constructor(private buggyService: BuggyService, private toastr: ToastrService) { }
+  private readonly buggyService = inject(BuggyService);
+  private readonly toastr = inject(ToastrService);
 
   get404Error() {
     this.buggyService.get404Error().subscribe({

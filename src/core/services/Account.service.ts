@@ -1,6 +1,6 @@
-import { Injectable } from '@angular/core';
+import { Injectable, inject, signal } from '@angular/core';
 import { environment } from '../../environments/environment';
-import { map, of, ReplaySubject, catchError } from 'rxjs';
+import { map, of, catchError } from 'rxjs';
 import { HttpClient, HttpHeaders } from '@angular/common/http';
 import { Router } from '@angular/router';
 import { IUser } from '../../shared/models/user';
@@ -12,14 +12,14 @@ import { IAddress } from '../../shared/models/address';
 export class AccountService {
 
   baseUrl = environment.apiUrl;
-  private currentUserSource = new ReplaySubject<IUser | null>(1);
-  currentUser$ = this.currentUserSource.asObservable();
+  readonly currentUser = signal<IUser | null>(null);
 
-  constructor(private http: HttpClient, private router: Router) { }
+  private readonly http = inject(HttpClient);
+  private readonly router = inject(Router);
 
   loadCurrentUser(token: string) {
     if (token == null) {
-      this.currentUserSource.next(null);
+      this.currentUser.set(null);
       return of(null);
     }
 
@@ -30,7 +30,7 @@ export class AccountService {
       map((user: IUser | null) => {
         if (user) {
           localStorage.setItem('token', user.token);
-          this.currentUserSource.next(user);
+          this.currentUser.set(user);
         }
       }),
       catchError((error) => {
@@ -45,7 +45,7 @@ export class AccountService {
       map((user: IUser | null) => {
         if (user) {
           localStorage.setItem('token', user.token);
-          this.currentUserSource.next(user);
+          this.currentUser.set(user);
         }
       }),
       catchError((error) => {
@@ -60,7 +60,7 @@ export class AccountService {
       map((user: IUser | null) => {
         if (user) {
           localStorage.setItem('token', user.token);
-          this.currentUserSource.next(user);
+          this.currentUser.set(user);
         }
       }),
       catchError((error) => {
@@ -72,7 +72,7 @@ export class AccountService {
 
   logout() {
     localStorage.removeItem('token');
-    this.currentUserSource.next(null);
+    this.currentUser.set(null);
     this.router.navigateByUrl('/');
   }
 
