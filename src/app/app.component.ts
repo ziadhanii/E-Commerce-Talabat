@@ -8,7 +8,7 @@ import { SectionHeaderComponent } from "../components/section-header/section-hea
   selector: 'app-root',
   imports: [RouterOutlet, NavBarComponent, NgxSpinnerComponent, SectionHeaderComponent],
   templateUrl: './app.component.html',
-  styleUrl: './app.component.css',
+  styleUrl: './app.component.scss',
 })
 export class AppComponent {
 }
