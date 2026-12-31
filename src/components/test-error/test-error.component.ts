@@ -1,4 +1,4 @@
-import { inject, Component } from '@angular/core';
+import { ChangeDetectionStrategy, Component, inject } from '@angular/core';
 import { BuggyService } from '../../core/services/buggy.service';
 import { CommonModule } from '@angular/common';
 import { ToastrService } from 'ngx-toastr';
