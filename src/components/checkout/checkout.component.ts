@@ -1,7 +1,8 @@
-import { Component } from '@angular/core';
+import { ChangeDetectionStrategy, Component } from '@angular/core';
 
 @Component({
   selector: 'app-checkout',
+  changeDetection: ChangeDetectionStrategy.OnPush,
   imports: [],
   templateUrl: './checkout.component.html',
   styleUrl: './checkout.component.scss'

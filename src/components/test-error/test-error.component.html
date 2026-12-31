@@ -9,13 +9,15 @@
       <button (click)="get401Error()" class="btn btn-outline-secondary">Test 401 Error</button>
     </div>
 
-    <div class="mt-4" *ngIf="validationErrors && validationErrors.length > 0">
-      <h4 class="text-danger">Validation Errors:</h4>
-      <ul class="list-group">
-        <li class="list-group-item list-group-item-danger mt-2 w-25" *ngFor="let error of validationErrors">
-          {{ error }}
-        </li>
-      </ul>
-    </div>
+    @if (validationErrors && validationErrors.length > 0) {
+      <div class="mt-4">
+        <h4 class="text-danger">Validation Errors:</h4>
+        <ul class="list-group">
+          @for (error of validationErrors; track $index) {
+            <li class="list-group-item list-group-item-danger mt-2 w-25">{{ error }}</li>
+          }
+        </ul>
+      </div>
+    }
   </div>
 </section>

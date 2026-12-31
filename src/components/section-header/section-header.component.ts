@@ -1,22 +1,16 @@
-import { CommonModule } from '@angular/common';
-import { Component, OnInit } from '@angular/core';
-import { Observable } from 'rxjs';
+import { ChangeDetectionStrategy, Component, inject } from '@angular/core';
+import { toSignal } from '@angular/core/rxjs-interop';
 import { BreadcrumbComponent, BreadcrumbService } from 'xng-breadcrumb';
-
 
 @Component({
   selector: 'app-section-header',
-  imports: [CommonModule, BreadcrumbComponent],
+  changeDetection: ChangeDetectionStrategy.OnPush,
+  imports: [BreadcrumbComponent],
   templateUrl: './section-header.component.html',
   styleUrl: './section-header.component.scss'
 })
+export class SectionHeaderComponent {
+  private readonly bcService = inject(BreadcrumbService);
 
-export class SectionHeaderComponent implements OnInit {
-
-  breadcrumb$!: Observable<any[]>;
-  constructor(private bcService: BreadcrumbService) { }
-
-  ngOnInit(): void {
-    this.breadcrumb$ = this.bcService.breadcrumbs$;
-  }
+  readonly breadcrumbs = toSignal(this.bcService.breadcrumbs$, { initialValue: [] });
 }

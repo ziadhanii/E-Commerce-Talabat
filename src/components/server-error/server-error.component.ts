@@ -1,18 +1,14 @@
-import { CommonModule } from '@angular/common';
-import { Component } from '@angular/core';
+import { ChangeDetectionStrategy, Component, inject } from '@angular/core';
 import { Router } from '@angular/router';
 
 @Component({
   selector: 'app-server-error',
-  imports: [CommonModule],
+  changeDetection: ChangeDetectionStrategy.OnPush,
   templateUrl: './server-error.component.html',
   styleUrl: './server-error.component.scss'
 })
 export class ServerErrorComponent {
-  error: any;
+  private readonly router = inject(Router);
 
-  constructor(private router: Router) {
-    const navigation = this.router.getCurrentNavigation();
-    this.error = navigation?.extras?.state?.['error'];
-  }
+  readonly error = this.router.getCurrentNavigation()?.extras?.state?.['error'];
 }
