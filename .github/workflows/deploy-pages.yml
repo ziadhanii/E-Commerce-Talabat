@@ -18,7 +18,10 @@ jobs:
       - uses: actions/setup-node@v4
         with:
           node-version: 22
-      - run: npm ci || npm install
+      # ngx-toastr 20 peers on @angular/common ^21 while the app is on Angular 22, and
+      # there is no ngx-toastr release that peers on 22 yet, so install with the same
+      # flag the build workflow uses instead of failing on the peer conflict.
+      - run: npm ci --legacy-peer-deps || npm install --legacy-peer-deps
       - run: npm run build -- --base-href /E-Commerce-Talabat/
       - name: Locate site output
         run: |
