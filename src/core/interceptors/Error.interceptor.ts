@@ -1,13 +1,13 @@
 import type { HttpInterceptorFn } from '@angular/common/http';
 import { inject } from '@angular/core';
 import { Router, NavigationExtras } from '@angular/router';
-import { ToastrService } from 'ngx-toastr';
+import { ToastService } from '../services/toast.service';
 import { catchError } from 'rxjs/operators';
 import { throwError } from 'rxjs';
 
 export const errorInterceptor: HttpInterceptorFn = (req, next) => {
   const router = inject(Router);
-  const toastr = inject(ToastrService);
+  const toast = inject(ToastService);
 
   return next(req).pipe(
     catchError((error: any) => {
@@ -17,11 +17,11 @@ export const errorInterceptor: HttpInterceptorFn = (req, next) => {
             if (error.error?.errors) {
               throw error.error;
             } else {
-              toastr.error(error.error?.message || 'Bad Request', 'Error 400');
+              toast.error(error.error?.message || 'Bad Request', 'Error 400');
             }
             break;
           case 401:
-            toastr.error(error.error?.message || 'Unauthorized', 'Error 401');
+            toast.error(error.error?.message || 'Unauthorized', 'Error 401');
             break;
           case 404:
             router.navigateByUrl('/not-found');
@@ -31,7 +31,7 @@ export const errorInterceptor: HttpInterceptorFn = (req, next) => {
             router.navigateByUrl('/server-error', navigationExtras);
             break;
           default:
-            toastr.error('An unexpected error occurred', `Error ${error.status}`);
+            toast.error('An unexpected error occurred', `Error ${error.status}`);
             console.error('Unexpected error:', error);
         }
       }

@@ -1,7 +1,6 @@
 import { ChangeDetectionStrategy, Component, inject } from '@angular/core';
 import { BuggyService } from '../../core/services/buggy.service';
 import { CommonModule } from '@angular/common';
-import { ToastrService } from 'ngx-toastr';
 
 @Component({
   selector: 'app-test-error',
@@ -14,7 +13,6 @@ export class TestErrorComponent {
   validationErrors: string[] = [];
 
   private readonly buggyService = inject(BuggyService);
-  private readonly toastr = inject(ToastrService);
 
   get404Error() {
     this.buggyService.get404Error().subscribe({
